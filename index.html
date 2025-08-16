@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Romantic site for Renalyn" />
+  <title>For Renalyn</title>
+  <style>
+    /* ===== IDENTIFIER: RESET ===== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;line-height:1.5;font-family:"Times New Roman", serif;font-size:12px;background:pink;color:#222}
+    img{max-width:100%;display:block}
+
+    /* ===== IDENTIFIER: NAVBAR ===== */
+    header{position:sticky;top:0;background:#ffb6c1;padding:0.8rem;box-shadow:0 2px 6px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:space-between;z-index:20}
+    .brand{font-size:25px;font-weight:bold;color:#d63384}
+    .nav-buttons{display:flex;gap:.5rem}
+
+    /* ===== IDENTIFIER: BUTTONS ===== */
+    .btn{background:#d63384;color:white;padding:0.6rem 1rem;border:none;border-radius:6px;cursor:pointer;font-size:12px;text-decoration:none;display:inline-block}
+    .btn:hover{background:#b91d6b}
+
+    /* ===== IDENTIFIER: HERO ===== */
+    .hero{text-align:center;padding:4rem 1rem;background:#ffe4e9}
+    .hero h1{font-size:2rem;color:#c2185b}
+    .hero p{margin-top:1rem;color:#444}
+
+    /* ===== IDENTIFIER: PHOTO GALLERY ===== */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;padding:2rem}
+    .gallery img{border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+
+    /* ===== IDENTIFIER: YEAR SELECTOR ===== */
+    .years{padding:2rem;text-align:center}
+    .months{margin-top:1rem}
+    .months a, .months button{margin:.25rem}
+
+    /* ===== IDENTIFIER: FOOTER ===== */
+    footer{text-align:center;padding:1rem;background:#ffb6c1;color:#444}
+
+    /* ===== IDENTIFIER: POPUP ===== */
+    #popup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;visibility:hidden}
+    #popup.active{visibility:visible}
+    #popup .box{background:white;padding:2rem;border-radius:10px;text-align:center;max-width:320px}
+
+    /* ===== IDENTIFIER: CALENDAR & COUNTDOWN ===== */
+    #calendar{position:absolute;top:10px;left:10px;width:250px;min-height:140px;color:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 16px rgba(0,0,0,.35);z-index:30;
+      background-image:url('https://drive.google.com/drive/my-drive?hl=en'); /* <-- replace with your Drive file ID */
+      background-size:cover;background-position:center}
+    #calendar .cal-inner{position:relative;padding:1rem}
+    #calendar .overlay{position:absolute;inset:0;background:radial-gradient(ellipse at top left, rgba(255,192,203,.35), rgba(0,0,0,.55));}
+    #calendar h4{position:relative;margin:0 0 .35rem 0;font-size:14px;letter-spacing:.5px}
+    #calendar p{position:relative;margin:.25rem 0}
+
+    /* ===== IDENTIFIER: RESPONSIVE ===== */
+    @media (max-width:600px){
+      .hero h1{font-size:1.5rem}
+      .btn{padding:0.5rem 0.8rem;font-size:11px}
+      #calendar{width:200px;min-height:120px}
+      #calendar h4{font-size:12px}
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== IDENTIFIER: CALENDAR & COUNTDOWN ===== -->
+  <div id="calendar" aria-live="polite">
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="cal-inner">
+      <p id="countdown">Loading…</p>
+      <p style="font-style:italic">keep keep it strong ♥</p>
+    </div>
+  </div>
+
+  <!-- ===== IDENTIFIER: NAVBAR ===== -->
+  <header>
+    <div class="brand">Renalyn</div>
+    <div class="nav-buttons">
+      <button class="btn" id="loveBtn">Open Question</button>
+    </div>
+  </header>
+
+  <!-- ===== IDENTIFIER: HERO ===== -->
+  <section class="hero">
+    <h1>This website is made for Renalyn ❤️</h1>
+    <p>Dedicated with love and care. Scroll down to see our memories together.</p>
+  </section>
+
+  <!-- ===== IDENTIFIER: PHOTO GALLERY ===== -->
+  <section class="gallery">
+    <!-- Replace the FILE_ID with your Google Drive file IDs (use "Anyone with link can view") -->
+    <img src="Untitled-1.jpg" alt="Our collage">
+    <img src="IMG_20250728_150717_911.jpg" alt="Photo 1">
+    <img src="Messenger_creation_C12B5F4D-D60D-4E86-90CC-238BD45A1BD5.jpeg" alt="Photo 2">
+    <img src="IMG_20250419_145450_436@359295462.jpg" alt="Photo 3">
+  </section>
+
+  <!-- ===== IDENTIFIER: YEAR SELECTOR ===== -->
+  <section class="years">
+    <h2>Our Journey</h2>
+    <div>
+      <button class="btn" data-year="2024">1st Year</button>
+      <button class="btn" data-year="2025">2nd Years</button>
+      <button class="btn" data-year="2026">3rd Years</button>
+      <button class="btn" data-year="2028">4th Years</button>
+      <button class="btn" data-year="2029">5th Years</button>
+      <button class="btn" data-year="2030">6th Years</button>
+      <button class="btn" data-year="2031">7th Years</button>
+      <button class="btn" data-year="2032">8th Years</button>
+      <button class="btn" data-year="2033">9th Years</button>
+      <button class="btn" data-year="2034">10th Years</button>
+      <button class="btn" data-year="2035">11th Years</button>
+      <button class="btn" data-year="forever">Forever</button>
+    </div>
+    <div class="months" id="months"></div>
+  </section>
+
+  <!-- ===== IDENTIFIER: FOOTER ===== -->
+  <footer>
+    <p>&copy; <span id="year"></span> For Renalyn 💕</p>
+  </footer>
+
+  <!-- ===== IDENTIFIER: POPUP ===== -->
+  <div id="popup">
+    <div class="box">
+      <h3 id="popupQuestion">Do you love me, Renalyn? 💖</h3>
+      <button class="btn" id="yesBtn">Yes</button>
+      <button class="btn" id="noBtn">No</button>
+      <p id="popupMsg"></p>
+    </div>
+  </div>
+
+  <script>
+    // ===== IDENTIFIER: YEAR IN FOOTER =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== IDENTIFIER: POPUP SCRIPT (multi-question + auto-open rotating messages) =====
+    const loveBtn = document.getElementById('loveBtn');
+    const popup = document.getElementById('popup');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const msg = document.getElementById('popupMsg');
+    const qEl = document.getElementById('popupQuestion');
+
+    const questions = [
+      'Do you love me, Renalyn? 💖',
+      'Will you always stay with me? 🌹',
+      'Am I your forever? 💍'
+    ];
+    let qIndex = 0;
+
+    function openPopup() {
+      qIndex = 0; qEl.textContent = questions[qIndex]; msg.textContent = '';
+      yesBtn.style.display = 'inline-block';
+      noBtn.style.display = 'inline-block';
+      popup.classList.add('active');
+    }
+    loveBtn.addEventListener('click', openPopup);
+
+    yesBtn.addEventListener('click', ()=>{
+      if(qIndex < questions.length - 1){
+        qIndex++; qEl.textContent = questions[qIndex]; msg.textContent='';
+      } else {
+        msg.textContent = 'Yay! You made me the happiest person alive 💖🥰';
+        yesBtn.style.display='none'; noBtn.style.display='none';
+        setTimeout(()=> popup.classList.remove('active'), 1800);
+      }
+    });
+    noBtn.addEventListener('click', ()=>{ msg.textContent = 'Oh no 😢 but I’ll keep loving you anyway ❤️'; });
+
+    // Auto-open popup on page load with sweet rotating messages
+    const openMessages = ["I miss you ❤️","I love you 💘","Mwaaaaa 💋"];
+    window.addEventListener('load', () => {
+      openPopup();
+      let i = 0;
+      const rotator = setInterval(()=>{
+        // Only rotate if popup is still open
+        if(!popup.classList.contains('active')){ clearInterval(rotator); return; }
+        msg.textContent = openMessages[i % openMessages.length];
+        i++;
+      }, 1500);
+    });
+
+    // ===== IDENTIFIER: YEAR SELECTOR SCRIPT (month -> custom link per month) =====
+    const monthsContainer = document.getElementById('months');
+    const yearButtons = document.querySelectorAll('.years button');
+
+    // Fill these with your real Drive links for each month
+    const monthsMap = {
+      2024: {
+        'October': 'https://drive.google.com/drive/folders/1UKMgUVFN8Xq0KtBdHkMSZzOQinsyeWCn?hl=en',
+        'November': 'https://drive.google.com/your-nov-2024-link',
+        'December': 'https://drive.google.com/your-dec-2024-link',
+        'January': 'https://drive.google.com/your-jan-2025-link',
+        'February': 'https://drive.google.com/your-feb-2025-link',
+        'March': 'https://drive.google.com/your-mar-2025-link',
+        'April': 'https://drive.google.com/your-apr-2025-link',
+        'May': 'https://drive.google.com/your-may-2025-link',
+        'June': 'https://drive.google.com/your-jun-2025-link',
+        'July': 'https://drive.google.com/your-jul-2025-link',
+        'August': 'https://drive.google.com/your-aug-2025-link',
+        'September': 'https://drive.google.com/your-sep-2025-link'
+      },
+      2025: {
+        'January': '#','February': '#','March': '#','April': '#','May': '#','June': '#','July': '#','August': '#','September': '#', 'October': '#','November': '#','December': '#',
+      },
+      2026: {
+        'January': '#','February': '#','March': '#','April': '#','May': '#','June': '#','July': '#','August': '#','September': '#', 'October': '#','November': '#','December': '#',
+      },
+      2027: {
+        'January': '#','February': '#','March': '#','April': '#','May': '#','June': '#','July': '#','August': '#','September': '#', 'October': '#','November': '#','December': '#',
+      },
+      2028: {
+        'January': '#','February': '#','March': '#','April': '#','May': '#','June': '#','July': '#','August': '#','September': '#', 'October': '#','November': '#','December': '#',
+      },
+      2029: {
+        'January': '#','February': '#','March': '#','April': '#','May': '#','June': '#','July': '#','August': '#','September': '#', 'October': '#','November': '#','December': '#',
+      },
+      2030: {
+        'January': '#','February': '#','March': '#','April': '#','May': '#','June': '#','July': '#','August': '#','September': '#', 'October': '#','November': '#','December': '#',
+      },
+      2031: {
+        'January': '#','February': '#','March': '#','April': '#','May': '#','June': '#','July': '#','August': '#','September': '#', 'October': '#','November': '#','December': '#',
+      },
+      2032: {
+        'January': '#','February': '#','March': '#','April': '#','May': '#','June': '#','July': '#','August': '#','September': '#', 'October': '#','November': '#','December': '#',
+      },
+      2033: {
+        'January': '#','February': '#','March': '#','April': '#','May': '#','June': '#','July': '#','August': '#','September': '#', 'October': '#','November': '#','December': '#',
+      },
+      2034: {
+        'January': '#','February': '#','March': '#','April': '#','May': '#','June': '#','July': '#','August': '#','September': '#', 'October': '#','November': '#','December': '#',
+      },
+      2035: {
+        'January': '#','February': '#','March': '#','April': '#','May': '#','June': '#','July': '#','August': '#','September': '#', 'October': '#','November': '#','December': '#',
+      }
+    };
+
+    function renderMonths(year){
+      monthsContainer.innerHTML = '';
+      const data = monthsMap[year];
+      if(!data){ monthsContainer.textContent = 'Forever Love 💕'; return; }
+      for(const [label, url] of Object.entries(data)){
+        const a = document.createElement('a');
+        a.textContent = label; a.href = url; a.target = '_blank';
+        a.className = 'btn';
+        monthsContainer.appendChild(a);
+      }
+    }
+
+    yearButtons.forEach(btn => btn.addEventListener('click', ()=>{
+      const y = btn.dataset.year === 'forever' ? 'forever' : Number(btn.dataset.year);
+      if(y === 'forever'){ monthsContainer.textContent = 'Forever Love 💕'; }
+      else{ renderMonths(y); }
+    }));
+
+    // ===== IDENTIFIER: COUNTDOWN SCRIPT =====
+// Calculates the next 6th of the month as monthsary and shows which # it is
+function updateCountdown() {
+  const today = new Date();
+
+  // monthsary
+  const start = new Date(2025, 2, 6); // months are 0-based (2 = february)
+
+  // Find next monthsary date
+  let next = new Date(today.getFullYear(), today.getMonth(), 6);
+
+  // If today is past the 6th of this month, move to next month
+  if (today.getDate() > 6) {
+    next.setMonth(next.getMonth() + 1);
+  }
+
+  // Calculate which monthsary number it is
+  const monthsPassed =
+    (next.getFullYear() - start.getFullYear()) * 12 +
+    (next.getMonth() - start.getMonth());
+  const monthsaryNumber = monthsPassed + 1; // +1 because October 2024 was 1st
+
+  // Calculate days difference
+  const diff = next - today;
+  const days = Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+
+  // Update DOM
+  const el = document.getElementById("countdown");
+  if (days === 0) {
+    el.textContent =
+      `Today is our ${monthsaryNumber}th monthsary ❤️ — keep keep it strong!`;
+  } else {
+    el.textContent =
+      `${days} days to go before our ${monthsaryNumber}th monthsary — keep keep it strong! 💕`;
+  }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000 * 60 * 60); // refresh hourly
+  </script>
+</body>
+</html>
